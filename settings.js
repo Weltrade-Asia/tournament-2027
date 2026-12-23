@@ -1,155 +1,166 @@
 // ============================================================
-//  CONTEST SETTINGS - edit only the text between "quotes".
+//  DOUBLE WIN CHALLENGE - TEXTS AND SETTINGS
+//  Change only the words between the "quotes".
+//  Do not delete quotes, commas or brackets.
 //  The daily scores are NOT here. They are in ranking.csv.
 // ============================================================
 const SETTINGS = {
-  // true  = show the made-up accounts at the bottom of this file
-  // false = show the real scores from ranking.csv
-  sampleData: false,
-
   defaultLanguage: "th",          // "th" or "en"
 
-  registerUrl: "",                // paste the registration form link here
-  termsUrl: "",                   // paste the terms and conditions link here
+  signUpUrl: "https://secure.weltrade.com/login/registration",
+  openProUrl: "https://secure.weltrade.com/open-account/pro",
 
-  start: "2027-01-04T00:00:00+07:00",
-  end:   "2027-02-26T23:59:59+07:00",
+  start: "2027-01-04T00:00:00+07:00",   // Monday of week 1, Thailand time
+  end:   "2027-02-27T00:00:00+07:00",   // the moment after the last day
 
-  prizes: [1000, 500, 250, 150, 100],   // USD, places 1 to 5 in each category
+  prizes: ["$1,000", "$500", "$250", "$150", "$100"],
   minLots: 5,
-  minPositions: 20,
+  minTrades: 20,
 
-  // ---------- PAGE TEXTS ----------
+  // ---------- TERMS AND CONDITIONS (terms.html) ----------
+  // Leave the lists empty until Legal approves the text.
+  // One section = ["Title", "Text"],   Use \n for a new line.
+  termsUpdated: "",
+  terms: {
+    en: [
+    ],
+    th: [
+    ]
+  },
+
   text: {
+    // ======================= ENGLISH =======================
     en: {
-      slogan: "Win for profit. Win for volume.",
-      intro: "4 January – 26 February 2027. 10 traders share USD 4,000 in cash.",
-      join: "Join now",
-      seeRanking: "See the ranking",
-      startsIn: "Starts in {n} days",
-      daysLeft: "{n} days left",
-      ended: "The challenge has ended",
+      navRanking: "Ranking",
+      joinNow: "Join now",
+      back: "Back to the challenge",
+      slogan: ["Win for profit.", "Win for volume."],
+      intro: "4 January – 26 February 2027. 10 traders share USD 4,000 in cash. One trader can win in both.",
+
       profit: "Top profit",
+      profitNote: "The highest profit in percent.",
       volume: "Top volume",
-      profitUnit: "Profit, %",
-      volumeUnit: "Volume, lots",
-      prizesTitle: "Prizes",
-      prizesNote: "The same five prizes in each category. One trader can win in both. Prizes are paid in cash to your Safe.",
-      places: ["1st place", "2nd place", "3rd place", "4th place", "5th place"],
-      each: "in each category",
+      volumeNote: "The most lots traded.",
+      places: ["1st place", "2nd", "3rd", "4th", "5th"],
+
+      weeksTitle: "Eight weeks to compete",
+      weeksDates: "Monday, 4 January to Friday, 26 February 2027",
+      weeks: [["4 Jan", "Start"], ["11 Jan", ""], ["18 Jan", ""], ["25 Jan", ""], ["1 Feb", "Halfway"], ["8 Feb", ""], ["15 Feb", ""], ["22 Feb", "Final week"]],
+      thisWeek: "This week",
+
       howTitle: "How to join",
+      howNote: "Open to all clients in Thailand, new and existing.",
+      signUp: "I'm new: sign up",
+      openPro: "I'm a client: open a Pro account",
       steps: [
-        ["Open a new MT5 Pro account", "Opened after 1 January 2027. New and existing clients in Thailand can take part."],
+        ["Open a new MT5 Pro account", "Opened on or after 1 January 2027. No separate registration is needed."],
         ["Deposit at least USD 200", "Make a new deposit to this account."],
-        ["Register", "One account per client."],
-        ["Trade at least 5 lots and 20 positions", "Between 4 January and 26 February 2027."]
+        ["Close at least 5 lots in at least 20 trades", "On XAUUSD or FX pairs, during the contest dates."]
       ],
-      register: "Register for the challenge",
-      registerSoon: "Registration opens soon",
+
       rankingTitle: "Live ranking",
-      updated: "Updated daily. Last update: {d}",
-      updatedSample: "Updated daily",
-      place: "Place", account: "Account", prize: "Prize",
-      findLabel: "Check your place",
-      findPlaceholder: "MT5 Pro account number",
-      findButton: "Check",
-      notFound: "Please check your account number and try again. New accounts appear after the next daily update.",
-      notYet: "{a} is not ranked yet: {l} of {ml} lots, {p} of {mp} positions.",
-      found: "{a}: place {r1} for profit, place {r2} for volume.",
-      rankingRule: "Only accounts with at least 5 lots and 20 positions are ranked. Account numbers are partly hidden.",
-      empty: "The ranking appears when the first accounts reach 5 lots and 20 positions.",
+      fullTitle: "Full ranking",
+      updated: "Updated daily",
+      lastUpdate: "Updated daily. Last update: {date}",
+      checkLabel: "Check your place",
+      checkPlaceholder: "MT5 Pro account number",
+      check: "Check",
+      seeFull: "See the full ranking",
+      place: "Place", account: "Account", trades: "Trades", profitCol: "Profit", lotsCol: "Lots",
+      cup: "Prize place",
+      empty: "The ranking appears when the first accounts reach 5 lots and 20 trades.",
       loadError: "The ranking could not be loaded. Please try again later.",
-      showAll: "Show all",
+      showing: "Showing {n} of {total} ranked accounts",
+      showMore: "Show more",
+      enterFull: "Please enter your full account number.",
+      notFound: "This account is not in the ranking yet. Please check the number. New accounts appear after the next daily update.",
+      found: "{account}: place {p} for profit, place {v} for volume.",
+      notYet: "{account} is not ranked yet: {lots} of 5 lots, {trades} of 20 trades.",
+      several: "More than one account matches the visible digits:",
+      rankingNote: "Only closed trades on XAUUSD and FX pairs count. Accounts with at least 5 lots and 20 trades are ranked. Account numbers are partly hidden. The cup marks the five prize places. An account with a loss cannot win a profit prize.",
+
       rulesTitle: "Main conditions",
+      termsLink: "Full terms and conditions",
       rules: [
-        "Only new MT5 Pro accounts registered in Weltrade Thailand can take part.",
-        "Each client can register one account.",
-        "Manipulative, abusive or illegal trading strategies lead to disqualification and loss of any prize."
+        "Only new MT5 Pro accounts opened in Thailand on or after 1 January 2027 can take part.",
+        "Only closed trades on XAUUSD and FX pairs count. To be ranked, an account needs at least 5 lots and 20 trades.",
+        "Prizes are paid in cash to the winners' Safe within 14 days after the contest ends.",
+        "All trading strategies are allowed, except those prohibited by the full terms and conditions."
       ],
-      terms: "Full terms and conditions",
-      termsSoon: "Full terms and conditions will be published here before the start.",
-      datesTitle: "Key dates",
-      dates: [
-        ["Challenge", "4 January – 26 February 2027"],
-        ["Results", "To be announced"],
-        ["Prize payout", "To be announced"]
-      ],
-      risk: "Trading involves risk. Not investment advice. Capital at risk.",
-      sample: "Preview with sample data. These are not real results."
+
+      termsTitle: "Terms and conditions",
+      termsIntro: "Double Win Challenge, 4 January – 26 February 2027.",
+      termsUpdatedText: "Last updated: {date}",
+      termsSoon: "The full terms and conditions will be published here before 4 January 2027.",
+
+      risk: "Trading involves risk. Not investment advice. Capital at risk."
     },
+
+    // ======================== THAI =========================
     th: {
-      slogan: "ชนะด้วยกำไร ชนะด้วยวอลุ่ม",
-      intro: "4 มกราคม – 26 กุมภาพันธ์ 2027 เทรดเดอร์ 10 คน แบ่งเงินรางวัลรวม USD 4,000",
-      join: "เข้าร่วมเลย",
-      seeRanking: "ดูอันดับ",
-      startsIn: "เริ่มในอีก {n} วัน",
-      daysLeft: "เหลืออีก {n} วัน",
-      ended: "การแข่งขันสิ้นสุดแล้ว",
+      navRanking: "อันดับ",
+      joinNow: "เข้าร่วมเลย",
+      back: "กลับไปหน้าการแข่งขัน",
+      slogan: ["ชนะด้วยกำไร", "ชนะด้วยวอลุ่ม"],
+      intro: "4 มกราคม – 26 กุมภาพันธ์ 2027 เทรดเดอร์ 10 คน แบ่งเงินรางวัลรวม USD 4,000 เทรดเดอร์หนึ่งคนชนะได้ทั้งสองประเภท",
+
       profit: "กำไรสูงสุด",
+      profitNote: "กำไรสูงสุดคิดเป็นเปอร์เซ็นต์",
       volume: "วอลุ่มสูงสุด",
-      profitUnit: "กำไร, %",
-      volumeUnit: "วอลุ่ม, ล็อต",
-      prizesTitle: "รางวัล",
-      prizesNote: "แต่ละประเภทมี 5 รางวัลเท่ากัน เทรดเดอร์หนึ่งคนสามารถชนะได้ทั้งสองประเภท เงินรางวัลจ่ายเป็นเงินสดเข้า Safe ของคุณ",
+      volumeNote: "จำนวนล็อตที่เทรดมากที่สุด",
       places: ["อันดับ 1", "อันดับ 2", "อันดับ 3", "อันดับ 4", "อันดับ 5"],
-      each: "ในแต่ละประเภท",
+
+      weeksTitle: "แข่งขัน 8 สัปดาห์",
+      weeksDates: "วันจันทร์ที่ 4 มกราคม ถึงวันศุกร์ที่ 26 กุมภาพันธ์ 2027",
+      weeks: [["4 ม.ค.", "เริ่ม"], ["11 ม.ค.", ""], ["18 ม.ค.", ""], ["25 ม.ค.", ""], ["1 ก.พ.", "ครึ่งทาง"], ["8 ก.พ.", ""], ["15 ก.พ.", ""], ["22 ก.พ.", "สุดท้าย"]],
+      thisWeek: "สัปดาห์นี้",
+
       howTitle: "วิธีเข้าร่วม",
+      howNote: "สำหรับลูกค้าทุกคนในประเทศไทย ทั้งลูกค้าใหม่และลูกค้าปัจจุบัน",
+      signUp: "ลูกค้าใหม่: สมัครเลย",
+      openPro: "ลูกค้าปัจจุบัน: เปิดบัญชี Pro",
       steps: [
-        ["เปิดบัญชี MT5 Pro ใหม่", "บัญชีที่เปิดหลังวันที่ 1 มกราคม 2027 ทั้งลูกค้าใหม่และลูกค้าปัจจุบันในประเทศไทยเข้าร่วมได้"],
+        ["เปิดบัญชี MT5 Pro ใหม่", "เปิดตั้งแต่วันที่ 1 มกราคม 2027 เป็นต้นไป ไม่ต้องลงทะเบียนเพิ่มเติม"],
         ["ฝากเงินขั้นต่ำ USD 200", "ฝากเงินใหม่เข้าบัญชีนี้"],
-        ["ลงทะเบียน", "ลูกค้าหนึ่งคนต่อหนึ่งบัญชี"],
-        ["เทรดอย่างน้อย 5 ล็อต และ 20 โพ⁠ซิ⁠ชัน", "ระหว่างวันที่ 4 มกราคม – 26 กุมภาพันธ์ 2027"]
+        ["ปิดออเดอร์อย่างน้อย 5 ล็อต และอย่างน้อย 20 ออเดอร์", "เทรด XAUUSD หรือคู่เงิน FX ในช่วงเวลาการแข่งขัน"]
       ],
-      register: "ลงทะเบียนเข้าแข่งขัน",
-      registerSoon: "เปิดลงทะเบียนเร็ว ๆ นี้",
+
       rankingTitle: "อันดับล่าสุด",
-      updated: "อัปเดตทุกวัน อัปเดตล่าสุด: {d}",
-      updatedSample: "อัปเดตทุกวัน",
-      place: "อันดับ", account: "บัญชี", prize: "รางวัล",
-      findLabel: "ตรวจสอบอันดับของคุณ",
-      findPlaceholder: "หมายเลขบัญชี MT5 Pro",
-      findButton: "ตรวจสอบ",
-      notFound: "กรุณาตรวจสอบหมายเลขบัญชีแล้วลองอีกครั้ง บัญชีใหม่จะแสดงหลังการอัปเดตประจำวันครั้งถัดไป",
-      notYet: "{a} ยังไม่ได้รับการจัดอันดับ: {l} จาก {ml} ล็อต, {p} จาก {mp} โพ⁠ซิ⁠ชัน",
-      found: "{a}: อันดับ {r1} ด้านกำไร, อันดับ {r2} ด้านวอลุ่ม",
-      rankingRule: "จัดอันดับเฉพาะบัญชีที่เทรดอย่างน้อย 5 ล็อต และ 20 โพ⁠ซิ⁠ชัน หมายเลขบัญชีถูกซ่อนบางส่วน",
-      empty: "อันดับจะแสดงเมื่อมีบัญชีแรกที่เทรดครบ 5 ล็อต และ 20 โพ⁠ซิ⁠ชัน",
+      fullTitle: "อันดับทั้งหมด",
+      updated: "อัปเดตทุกวัน",
+      lastUpdate: "อัปเดตทุกวัน อัปเดตล่าสุด: {date}",
+      checkLabel: "ตรวจสอบอันดับของคุณ",
+      checkPlaceholder: "หมายเลขบัญชี MT5 Pro",
+      check: "ตรวจสอบ",
+      seeFull: "ดูอันดับทั้งหมด",
+      place: "อันดับ", account: "บัญชี", trades: "ออเดอร์", profitCol: "กำไร", lotsCol: "ล็อต",
+      cup: "อันดับที่ได้รับรางวัล",
+      empty: "อันดับจะแสดงเมื่อมีบัญชีแรกที่เทรดครบ 5 ล็อต และ 20 ออเดอร์",
       loadError: "ไม่สามารถโหลดอันดับได้ กรุณาลองใหม่ภายหลัง",
-      showAll: "แสดงทั้งหมด",
+      showing: "แสดง {n} จาก {total} บัญชีที่มีอันดับ",
+      showMore: "แสดงเพิ่มเติม",
+      enterFull: "กรุณากรอกหมายเลขบัญชีให้ครบ",
+      notFound: "บัญชีนี้ยังไม่มีอันดับ กรุณาตรวจสอบหมายเลข บัญชีใหม่จะแสดงหลังการอัปเดตประจำวันครั้งถัดไป",
+      found: "{account}: อันดับ {p} ด้านกำไร, อันดับ {v} ด้านวอลุ่ม",
+      notYet: "{account} ยังไม่ได้รับการจัดอันดับ: {lots} จาก 5 ล็อต, {trades} จาก 20 ออเดอร์",
+      several: "มีมากกว่าหนึ่งบัญชีที่ตรงกับตัวเลขที่แสดง:",
+      rankingNote: "นับเฉพาะออเดอร์ที่ปิดแล้วของ XAUUSD และคู่เงิน FX จัดอันดับเฉพาะบัญชีที่มีอย่างน้อย 5 ล็อต และ 20 ออเดอร์ หมายเลขบัญชีถูกซ่อนบางส่วน สัญลักษณ์ถ้วยแสดง 5 อันดับที่ได้รับรางวัล บัญชีที่ขาดทุนไม่สามารถรับรางวัลด้านกำไรได้",
+
       rulesTitle: "เงื่อนไขหลัก",
+      termsLink: "ข้อกำหนดและเงื่อนไขฉบับเต็ม",
       rules: [
-        "เฉพาะบัญชี MT5 Pro ใหม่ที่ลงทะเบียนกับ Weltrade ประเทศไทยเท่านั้น",
-        "ลูกค้าหนึ่งคนลงทะเบียนได้หนึ่งบัญชี",
-        "การใช้กลยุทธ์การเทรดที่บิดเบือน ไม่เป็นธรรม หรือผิดกฎหมาย จะถูกตัดสิทธิ์และไม่ได้รับรางวัล"
+        "เฉพาะบัญชี MT5 Pro ใหม่ที่เปิดในประเทศไทยตั้งแต่วันที่ 1 มกราคม 2027 เป็นต้นไป",
+        "นับเฉพาะออเดอร์ที่ปิดแล้วของ XAUUSD และคู่เงิน FX บัญชีต้องมีอย่างน้อย 5 ล็อต และ 20 ออเดอร์ จึงจะได้รับการจัดอันดับ",
+        "เงินรางวัลจ่ายเป็นเงินสดเข้า Safe ของผู้ชนะ ภายใน 14 วันหลังสิ้นสุดการแข่งขัน",
+        "ใช้กลยุทธ์การเทรดได้ทุกรูปแบบ ยกเว้นกลยุทธ์ที่ห้ามไว้ในข้อกำหนดและเงื่อนไขฉบับเต็ม"
       ],
-      terms: "ข้อกำหนดและเงื่อนไขฉบับเต็ม",
-      termsSoon: "ข้อกำหนดและเงื่อนไขฉบับเต็มจะเผยแพร่ที่นี่ก่อนเริ่มการแข่งขัน",
-      datesTitle: "วันสำคัญ",
-      dates: [
-        ["การแข่งขัน", "4 มกราคม – 26 กุมภาพันธ์ 2027"],
-        ["ประกาศผล", "จะแจ้งให้ทราบภายหลัง"],
-        ["จ่ายเงินรางวัล", "จะแจ้งให้ทราบภายหลัง"]
-      ],
-      risk: "การเทรดมีความเสี่ยง ไม่ใช่คำแนะนำในการลงทุน เงินทุนของคุณมีความเสี่ยง",
-      sample: "ตัวอย่างพร้อมข้อมูลจำลอง ไม่ใช่ผลการแข่งขันจริง"
+
+      termsTitle: "ข้อกำหนดและเงื่อนไข",
+      termsIntro: "Double Win Challenge, 4 มกราคม – 26 กุมภาพันธ์ 2027",
+      termsUpdatedText: "อัปเดตล่าสุด: {date}",
+      termsSoon: "ข้อกำหนดและเงื่อนไขฉบับเต็มจะเผยแพร่ที่นี่ก่อนวันที่ 4 มกราคม 2027",
+
+      risk: "การเทรดมีความเสี่ยง ไม่ใช่คำแนะนำในการลงทุน เงินทุนของคุณมีความเสี่ยง"
     }
   }
 };
-
-// Made-up accounts for the preview. Same format as ranking.csv.
-const SAMPLE = `account,profit_percent,lots,positions
-10****01,64.2,18.4,96
-10****02,51.7,7.9,41
-10****03,43.5,52.6,210
-10****04,38.1,12.3,64
-10****05,29.8,9.5,38
-10****06,24.4,88.1,342
-10****07,19.6,31.7,128
-10****08,15.2,6.2,27
-10****09,11.9,44.0,187
-10****10,8.3,23.8,75
-10****11,4.7,15.1,59
-10****12,-2.6,61.4,265
-10****13,-7.1,10.6,33
-10****14,33.0,3.2,14
-`;
