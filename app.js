@@ -57,6 +57,7 @@ function week() { // 0 = before the start, 1-8 = current week, 9 = finished
   const now = Date.now(), a = Date.parse(S.start);
   return now < a ? 0 : now >= Date.parse(S.end) ? 9 : Math.floor((now - a) / 6048e5) + 1;
 }
+const isOpen = () => !S.buttonsOpen || Date.now() >= Date.parse(S.buttonsOpen);
 const langs = () => `<div class="lang">${["th", "en"].map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l === "th" ? "ไทย" : "English"}</button>`).join("<span>/</span>")}</div>`;
 const header = home => `<header class="wrap top"><a href="${link("index.html")}">${logo}</a><nav class="main">${home ? `<a href="#ranking">${esc(T().navRanking)}</a>${langs()}<a class="btn small" href="#join">${esc(T().joinNow)}</a>` : `<a href="${link("index.html")}">${esc(T().back)}</a>${langs()}`}</nav></header>`;
 const footer = () => `<footer><div class="wrap">${logo}<p>${esc(T().risk)}</p></div></footer>`;
@@ -71,7 +72,7 @@ const pages = {
     <section class="sides">${side("profit")}${side("volume")}</section>
     <section class="wrap weeks"><div class="headrow"><h2>${esc(t.weeksTitle)}</h2><p class="soft">${esc(t.weeksDates)}</p></div>
       <ol>${t.weeks.map((x, i) => `<li class="${i + 1 < w ? "past" : i + 1 === w ? "now" : ""}"${i + 1 === w ? ' aria-current="date"' : ""}><div class="wk">${i + 1}</div><b>${esc(x[0])}</b>${x[1] ? `<span>${esc(x[1])}</span>` : ""}${i + 1 === w ? `<span class="tw">${esc(t.thisWeek)}</span>` : ""}</li>`).join("")}</ol></section>
-    <section class="wrap how" id="join"><div><h2>${esc(t.howTitle)}</h2><p class="soft">${esc(t.howNote)}</p><div class="btns"><a class="btn" href="${url(S.signUpUrl)}">${esc(t.signUp)}</a><a class="btn line" href="${url(S.openProUrl)}">${esc(t.openPro)}</a></div></div>
+    <section class="wrap how" id="join"><div><h2>${esc(t.howTitle)}</h2><p class="soft">${esc(t.howNote)}</p><div class="btns">${isOpen() ? `<a class="btn" href="${url(S.signUpUrl)}">${esc(t.signUp)}</a><a class="btn line" href="${url(S.openProUrl)}">${esc(t.openPro)}</a>` : `<button type="button" class="btn off" disabled>${esc(t.signUp)}</button><button type="button" class="btn off" disabled>${esc(t.openPro)}</button><b>${esc(t.opensNote)}</b>`}</div></div>
       <ol>${t.steps.map((x, i) => `<li><span>${i + 1}</span><div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></li>`).join("")}</ol></section>
     <section class="live" id="ranking"><div class="wrap"><div class="info"><div><h2>${esc(t.rankingTitle)}</h2><p class="soft">${esc(when())}</p></div>${form()}<a class="btn" href="${link("ranking.html")}">${esc(t.seeFull)}</a></div>
       <div class="board p"><h3>${esc(t.profit)}</h3>${table("profit", 5)}</div><div class="board v"><h3>${esc(t.volume)}</h3>${table("volume", 5)}</div></div></section>
@@ -119,5 +120,5 @@ if (page !== "terms") (async () => {
   draw();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();
-// Keep the week colour right if the page stays open
-if (page === "home") { let w = week(); setInterval(() => { if (week() !== w) { w = week(); draw(); } }, 60000); }
+// Keep the week colour and the buttons right if the page stays open
+if (page === "home") { const now = () => week() + "|" + isOpen(); let w = now(); setInterval(() => { if (now() !== w) { w = now(); draw(); } }, 30000); }

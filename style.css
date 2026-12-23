@@ -21,6 +21,7 @@ h2{font-size:clamp(38px,3.4vw,46px);line-height:1.1;letter-spacing:-.03em}
 .btn:hover{background:#263063;border-color:#263063;color:#fff}
 .btn.line{background:#fff;color:var(--ink)}
 .btn.line:hover{background:var(--pale);color:var(--ink);border-color:var(--ink)}
+.btn.off,.btn.off:hover{background:#e3e7f3;border-color:#e3e7f3;color:#5a6382;cursor:not-allowed}
 .btn.small{font-size:16px;padding:10px 22px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px}
 .logo{display:block;height:40px;width:auto}

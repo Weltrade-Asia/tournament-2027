@@ -10,6 +10,9 @@ const SETTINGS = {
   signUpUrl: "https://secure.weltrade.com/login/registration",
   openProUrl: "https://secure.weltrade.com/open-account/pro",
 
+  // The two account buttons switch on by themselves at this moment (Thailand time)
+  buttonsOpen: "2027-01-01T00:00:00+07:00",
+
   start: "2027-01-04T00:00:00+07:00",   // Monday of week 1, Thailand time
   end:   "2027-02-27T00:00:00+07:00",   // the moment after the last day
 
@@ -52,6 +55,7 @@ const SETTINGS = {
       howNote: "Open to all clients in Thailand, new and existing.",
       signUp: "I'm new: sign up",
       openPro: "I'm a client: open a Pro account",
+      opensNote: "Opens on 1 January 2027",
       steps: [
         ["Open a new MT5 Pro account", "Opened on or after 1 January 2027. No separate registration is needed."],
         ["Deposit at least USD 200", "Make a new deposit to this account."],
@@ -119,6 +123,7 @@ const SETTINGS = {
       howNote: "สำหรับลูกค้าทุกคนในประเทศไทย ทั้งลูกค้าใหม่และลูกค้าปัจจุบัน",
       signUp: "ลูกค้าใหม่: สมัครเลย",
       openPro: "ลูกค้าปัจจุบัน: เปิดบัญชี Pro",
+      opensNote: "เปิดให้สมัครวันที่ 1 มกราคม 2027",
       steps: [
         ["เปิดบัญชี MT5 Pro ใหม่", "เปิดตั้งแต่วันที่ 1 มกราคม 2027 เป็นต้นไป ไม่ต้องลงทะเบียนเพิ่มเติม"],
         ["ฝากเงินขั้นต่ำ USD 200", "ฝากเงินใหม่เข้าบัญชีนี้"],
