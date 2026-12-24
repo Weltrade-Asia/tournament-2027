@@ -14,7 +14,7 @@ const SETTINGS = {
   buttonsOpen: "2027-01-01T00:00:00+07:00",
 
   start: "2027-01-04T00:00:00+07:00",   // Monday of week 1, Thailand time
-  end:   "2027-02-27T00:00:00+07:00",   // the moment after the last day
+  end:   "2027-03-27T00:00:00+07:00",   // the moment after the last day
 
   prizes: ["$1,000", "$500", "$250", "$150", "$100"],
   minLots: 5,
@@ -38,7 +38,7 @@ const SETTINGS = {
       joinNow: "Join now",
       back: "Back to the challenge",
       slogan: ["Win for profit.", "Win for volume."],
-      intro: "4 January – 26 February 2027. 10 traders share USD 4,000 in cash. One trader can win in both.",
+      intro: "4 January – 26 March 2027. 10 traders share USD 4,000 in cash. One trader can win in both.",
 
       profit: "Top profit",
       profitNote: "The highest profit in percent.",
@@ -46,9 +46,9 @@ const SETTINGS = {
       volumeNote: "The most lots traded.",
       places: ["1st place", "2nd", "3rd", "4th", "5th"],
 
-      weeksTitle: "Eight weeks to compete",
-      weeksDates: "Monday, 4 January to Friday, 26 February 2027",
-      weeks: [["4 Jan", "Start"], ["11 Jan", ""], ["18 Jan", ""], ["25 Jan", ""], ["1 Feb", "Halfway"], ["8 Feb", ""], ["15 Feb", ""], ["22 Feb", "Final week"]],
+      weeksTitle: "Twelve weeks to compete",
+      weeksDates: "Monday, 4 January to Friday, 26 March 2027",
+      weeks: [["4 Jan", "Start"], ["11 Jan", ""], ["18 Jan", ""], ["25 Jan", ""], ["1 Feb", ""], ["8 Feb", ""], ["15 Feb", "Halfway"], ["22 Feb", ""], ["1 Mar", ""], ["8 Mar", ""], ["15 Mar", ""], ["22 Mar", "Final week"]],
       thisWeek: "This week",
 
       howTitle: "How to join",
@@ -93,7 +93,7 @@ const SETTINGS = {
       ],
 
       termsTitle: "Terms and conditions",
-      termsIntro: "Double Win Challenge, 4 January – 26 February 2027.",
+      termsIntro: "Double Win Challenge, 4 January – 26 March 2027.",
       termsUpdatedText: "Last updated: {date}",
       termsSoon: "The full terms and conditions will be published here before 4 January 2027.",
 
@@ -106,7 +106,7 @@ const SETTINGS = {
       joinNow: "เข้าร่วมเลย",
       back: "กลับไปหน้าการแข่งขัน",
       slogan: ["ชนะด้วยกำไร", "ชนะด้วยวอลุ่ม"],
-      intro: "4 มกราคม – 26 กุมภาพันธ์ 2027 เทรดเดอร์ 10 คน แบ่งเงินรางวัลรวม USD 4,000 เทรดเดอร์หนึ่งคนชนะได้ทั้งสองประเภท",
+      intro: "4 มกราคม – 26 มีนาคม 2027 เทรดเดอร์ 10 คน แบ่งเงินรางวัลรวม USD 4,000 เทรดเดอร์หนึ่งคนชนะได้ทั้งสองประเภท",
 
       profit: "กำไรสูงสุด",
       profitNote: "กำไรสูงสุดคิดเป็นเปอร์เซ็นต์",
@@ -114,9 +114,9 @@ const SETTINGS = {
       volumeNote: "จำนวนล็อตที่เทรดมากที่สุด",
       places: ["อันดับ 1", "อันดับ 2", "อันดับ 3", "อันดับ 4", "อันดับ 5"],
 
-      weeksTitle: "แข่งขัน 8 สัปดาห์",
-      weeksDates: "วันจันทร์ที่ 4 มกราคม ถึงวันศุกร์ที่ 26 กุมภาพันธ์ 2027",
-      weeks: [["4 ม.ค.", "เริ่ม"], ["11 ม.ค.", ""], ["18 ม.ค.", ""], ["25 ม.ค.", ""], ["1 ก.พ.", "ครึ่งทาง"], ["8 ก.พ.", ""], ["15 ก.พ.", ""], ["22 ก.พ.", "สุดท้าย"]],
+      weeksTitle: "แข่งขัน 12 สัปดาห์",
+      weeksDates: "วันจันทร์ที่ 4 มกราคม ถึงวันศุกร์ที่ 26 มีนาคม 2027",
+      weeks: [["4 ม.ค.", "เริ่ม"], ["11 ม.ค.", ""], ["18 ม.ค.", ""], ["25 ม.ค.", ""], ["1 ก.พ.", ""], ["8 ก.พ.", ""], ["15 ก.พ.", "ครึ่งทาง"], ["22 ก.พ.", ""], ["1 มี.ค.", ""], ["8 มี.ค.", ""], ["15 มี.ค.", ""], ["22 มี.ค.", "สุดท้าย"]],
       thisWeek: "สัปดาห์นี้",
 
       howTitle: "วิธีเข้าร่วม",
@@ -161,7 +161,7 @@ const SETTINGS = {
       ],
 
       termsTitle: "ข้อกำหนดและเงื่อนไข",
-      termsIntro: "Double Win Challenge, 4 มกราคม – 26 กุมภาพันธ์ 2027",
+      termsIntro: "Double Win Challenge, 4 มกราคม – 26 มีนาคม 2027",
       termsUpdatedText: "อัปเดตล่าสุด: {date}",
       termsSoon: "ข้อกำหนดและเงื่อนไขฉบับเต็มจะเผยแพร่ที่นี่ก่อนวันที่ 4 มกราคม 2027",
 

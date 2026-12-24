@@ -53,9 +53,9 @@ function answer() {
   return (m.length > 1 ? [t.several, ...out] : out).join("\n");
 }
 const when = () => updated ? fill(T().lastUpdate, { date: updated.toLocaleDateString(lang === "th" ? "th-TH-u-ca-gregory" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Bangkok" }) }) : T().updated;
-function week() { // 0 = before the start, 1-8 = current week, 9 = finished
+function week() { // 0 = before the start, 1, 2, 3... = current week, 99 = finished
   const now = Date.now(), a = Date.parse(S.start);
-  return now < a ? 0 : now >= Date.parse(S.end) ? 9 : Math.floor((now - a) / 6048e5) + 1;
+  return now < a ? 0 : now >= Date.parse(S.end) ? 99 : Math.floor((now - a) / 6048e5) + 1;
 }
 const isOpen = () => !S.buttonsOpen || Date.now() >= Date.parse(S.buttonsOpen);
 const langs = () => `<div class="lang">${["th", "en"].map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l === "th" ? "ไทย" : "English"}</button>`).join("<span>/</span>")}</div>`;
