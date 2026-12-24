@@ -5,7 +5,7 @@ const fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => k in o ? o[k] : m);
 const url = u => /^https:\/\//i.test(u || "") ? esc(u) : "#";
 const store = { get() { try { return localStorage.getItem("lang"); } catch { return null; } }, set(v) { try { localStorage.setItem("lang", v); } catch {} } };
 let lang = [new URLSearchParams(location.search).get("lang"), store.get(), S.defaultLanguage].find(l => S.text[l]) || "en";
-let rows = [], updated = null, failed = false, shown = 20, tab = "profit", asked = "", typed = "";
+let rows = [], resultsDay = "", failed = false, shown = 20, tab = "profit", asked = "", typed = "";
 
 const CUP = t => `<svg role="img" aria-label="${esc(t)}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a86400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0z" fill="#ffc42e"/><path d="M7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10M12 15v4M8 21h8"/></svg>`;
 
@@ -19,6 +19,10 @@ function parse(csv) {
   const head = cells(lines[0].toLowerCase()), col = re => head.findIndex(h => re.test(h));
   const ix = [col(/account|login/), col(/profit|roi/), col(/lot|volume/), col(/position|trades|deals/)];
   if (ix.includes(-1)) throw Error("ranking.csv: a column is missing in: " + lines[0]);
+  // The day the results belong to: the newest date in the "date" column
+  const d = head.findIndex(h => /^date/.test(h));
+  const day = v => { const m = /^(\d{4})-(\d\d?)-(\d\d?)/.exec(v || ""), n = /^(\d\d?)[./](\d\d?)[./](\d{4})/.exec(v || ""); const p = m ? [m[1], m[2], m[3]] : n ? [n[3], n[2], n[1]] : null; return p && +p[1] <= 12 && +p[2] <= 31 ? p.map(x => x.padStart(2, "0")).join("-") : ""; };
+  if (d >= 0) resultsDay = lines.slice(1).map(l => day(cells(l)[d])).sort().pop() || "";
   const num = v => { v = (v || "").replace(/[%\s]/g, ""); v = v.includes(".") ? v.replace(/,/g, "") : v.replace(",", "."); return parseFloat(v) || 0; };
   return lines.slice(1).map(cells).filter(c => c[ix[0]]).map(c => {
     const r = { raw: c[ix[0]], a: mask(c[ix[0]]), profit: num(c[ix[1]]), volume: num(c[ix[2]]), trades: num(c[ix[3]]) };
@@ -52,7 +56,7 @@ function answer() {
   const out = m.map(r => r.ok ? fill(t.found, { account: r.a, p: p.indexOf(r) + 1, v: v.indexOf(r) + 1 }) : fill(t.notYet, { account: r.a, lots: r.volume, trades: r.trades }));
   return (m.length > 1 ? [t.several, ...out] : out).join("\n");
 }
-const when = () => updated ? fill(T().lastUpdate, { date: updated.toLocaleDateString(lang === "th" ? "th-TH-u-ca-gregory" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Bangkok" }) }) : T().updated;
+const when = style => resultsDay ? `<p class="soft"${style || ""}>${esc(fill(T().resultsUntil, { date: resultsDay.split("-").reverse().join(".") }))}</p>` : "";
 function week() { // 0 = before the start, 1, 2, 3... = current week, 99 = finished
   const now = Date.now(), a = Date.parse(S.start);
   return now < a ? 0 : now >= Date.parse(S.end) ? 99 : Math.floor((now - a) / 6048e5) + 1;
@@ -74,7 +78,7 @@ const pages = {
       <ol>${t.weeks.map((x, i) => `<li class="${i + 1 < w ? "past" : i + 1 === w ? "now" : ""}"${i + 1 === w ? ' aria-current="date"' : ""}><div class="wk">${i + 1}</div><b>${esc(x[0])}</b>${x[1] ? `<span>${esc(x[1])}</span>` : ""}${i + 1 === w ? `<span class="tw">${esc(t.thisWeek)}</span>` : ""}</li>`).join("")}</ol></section>
     <section class="wrap how" id="join"><div><h2>${esc(t.howTitle)}</h2><p class="soft">${esc(t.howNote)}</p><div class="btns">${isOpen() ? `<a class="btn" href="${url(S.signUpUrl)}">${esc(t.signUp)}</a><a class="btn line" href="${url(S.openProUrl)}">${esc(t.openPro)}</a>` : `<button type="button" class="btn off" disabled>${esc(t.signUp)}</button><button type="button" class="btn off" disabled>${esc(t.openPro)}</button><b>${esc(t.opensNote)}</b>`}</div></div>
       <ol>${t.steps.map((x, i) => `<li><span>${i + 1}</span><div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></li>`).join("")}</ol></section>
-    <section class="live" id="ranking"><div class="wrap"><div class="info"><div><h2>${esc(t.rankingTitle)}</h2><p class="soft">${esc(when())}</p></div>${form()}<a class="btn" href="${link("ranking.html")}">${esc(t.seeFull)}</a></div>
+    <section class="live" id="ranking"><div class="wrap"><div class="info"><div><h2>${esc(t.rankingTitle)}</h2>${when()}</div>${form()}<a class="btn" href="${link("ranking.html")}">${esc(t.seeFull)}</a></div>
       <div class="board p"><h3>${esc(t.profit)}</h3>${table("profit", 5)}</div><div class="board v"><h3>${esc(t.volume)}</h3>${table("volume", 5)}</div></div></section>
     <section class="wrap rules"><h2>${esc(t.rulesTitle)}</h2><a href="${link("terms.html")}">${esc(t.termsLink)}</a><ul>${t.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
     </main>${footer()}`;
@@ -82,7 +86,7 @@ const pages = {
   ranking() {
     const t = T(), total = ranked("profit").length, n = Math.min(shown, total);
     const b = k => `<div class="board full ${k[0]}${k === tab ? "" : " off"}"><h2>${esc(t[k])}</h2>${table(k, n, true)}</div>`;
-    return `${header()}<main class="wrap page"><div class="pagehead"><div><h1 class="page">${esc(t.fullTitle)}</h1><p class="soft" style="margin-top:14px">${esc(when())}</p></div>${form()}</div>
+    return `${header()}<main class="wrap page"><div class="pagehead"><div><h1 class="page">${esc(t.fullTitle)}</h1>${when(' style="margin-top:14px"')}</div>${form()}</div>
     <div class="tabs">${["profit", "volume"].map(k => `<button type="button" class="${k[0]}" data-tab="${k}" aria-pressed="${k === tab}">${esc(t[k])}</button>`).join("")}</div>
     <div class="pair">${b("profit")}${b("volume")}</div>
     ${total ? `<div class="more"><p class="soft">${esc(fill(t.showing, { n, total }))}</p>${n < total ? `<button type="button" class="btn line" data-more>${esc(t.showMore)}</button>` : ""}</div>` : ""}
@@ -115,7 +119,6 @@ if (page !== "terms") (async () => {
     const r = await fetch("ranking.csv?v=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw Error("ranking.csv: " + r.status);
     rows = parse(await r.text());
-    const lm = r.headers.get("last-modified"); if (lm && rows.length) updated = new Date(lm);
   } catch (e) { console.error(e); failed = true; }
   draw();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

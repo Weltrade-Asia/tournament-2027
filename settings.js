@@ -64,8 +64,7 @@ const SETTINGS = {
 
       rankingTitle: "Current ranking",
       fullTitle: "Full ranking",
-      updated: "Updated once a day. Shows results up to the end of the previous day.",
-      lastUpdate: "Updated once a day. Shows results up to the end of the previous day. Last update: {date}",
+      resultsUntil: "Results up to the end of {date}",   // the date comes from ranking.csv
       checkLabel: "Check your place",
       checkPlaceholder: "MT5 Pro account number",
       check: "Check",
@@ -132,8 +131,7 @@ const SETTINGS = {
 
       rankingTitle: "อันดับล่าสุด",
       fullTitle: "อันดับทั้งหมด",
-      updated: "อัปเดตวันละครั้ง แสดงผลถึงสิ้นวันก่อนหน้า",
-      lastUpdate: "อัปเดตวันละครั้ง แสดงผลถึงสิ้นวันก่อนหน้า อัปเดตล่าสุด: {date}",
+      resultsUntil: "ผลการแข่งขันถึงสิ้นวันที่ {date}",
       checkLabel: "ตรวจสอบอันดับของคุณ",
       checkPlaceholder: "หมายเลขบัญชี MT5 Pro",
       check: "ตรวจสอบ",
