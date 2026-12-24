@@ -64,8 +64,8 @@ const SETTINGS = {
 
       rankingTitle: "Live ranking",
       fullTitle: "Full ranking",
-      updated: "Updated daily",
-      lastUpdate: "Updated daily. Last update: {date}",
+      updated: "Updated once a day. Shows results up to the end of the previous day.",
+      lastUpdate: "Updated once a day. Shows results up to the end of the previous day. Last update: {date}",
       checkLabel: "Check your place",
       checkPlaceholder: "MT5 Pro account number",
       check: "Check",
@@ -132,8 +132,8 @@ const SETTINGS = {
 
       rankingTitle: "อันดับล่าสุด",
       fullTitle: "อันดับทั้งหมด",
-      updated: "อัปเดตทุกวัน",
-      lastUpdate: "อัปเดตทุกวัน อัปเดตล่าสุด: {date}",
+      updated: "อัปเดตวันละครั้ง แสดงผลถึงสิ้นวันก่อนหน้า",
+      lastUpdate: "อัปเดตวันละครั้ง แสดงผลถึงสิ้นวันก่อนหน้า อัปเดตล่าสุด: {date}",
       checkLabel: "ตรวจสอบอันดับของคุณ",
       checkPlaceholder: "หมายเลขบัญชี MT5 Pro",
       check: "ตรวจสอบ",

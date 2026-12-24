@@ -101,6 +101,7 @@ tr.me>*{background:#fff3a8!important}
 .note{margin-top:32px;max-width:720px;color:var(--soft)}
 .pagehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 40px}
 .pagehead form{width:auto}
+.pagehead>div{max-width:560px}
 main.page{padding-top:40px;padding-bottom:96px}
 .rules{padding-top:80px;padding-bottom:80px}
 .rules>a{display:inline-block;margin:8px 0 26px;padding:10px 0;font-weight:600}
