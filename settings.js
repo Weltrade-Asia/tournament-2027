@@ -62,7 +62,7 @@ const SETTINGS = {
         ["Close at least 5 lots in at least 20 trades", "On XAUUSD or FX pairs, during the contest dates."]
       ],
 
-      rankingTitle: "Live ranking",
+      rankingTitle: "Current ranking",
       fullTitle: "Full ranking",
       updated: "Updated once a day. Shows results up to the end of the previous day.",
       lastUpdate: "Updated once a day. Shows results up to the end of the previous day. Last update: {date}",
